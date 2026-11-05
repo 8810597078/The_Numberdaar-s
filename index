@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Numberdaar's Cafe | Sikandra, Agra</title>
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #2c1e16; 
+            --accent-color: #d4a373;  
+            --bg-light: #fefae0;      
+            --text-dark: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Header Navigation */
+        header {
+            background-color: var(--primary-color);
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        /* Logo Size */
+        .logo img {
+            height: 126px; 
+            border-radius: 50%;
+            border: 3px solid var(--accent-color);
+            object-fit: cover;
+            background-color: #fff;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        nav ul li a {
+            color: var(--bg-light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-color);
+        }
+
+        .phone-link {
+            color: var(--accent-color) !important;
+            border: 1px solid var(--accent-color);
+            padding: 5px 15px;
+            border-radius: 20px;
+        }
+        
+        .phone-link i {
+            margin-right: 5px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            background: linear-gradient(rgba(44, 30, 22, 0.85), rgba(44, 30, 22, 0.85)), 
+                        url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&q=80') center/cover;
+            color: var(--bg-light);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            color: var(--accent-color);
+            letter-spacing: 2px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 10px auto;
+        }
+
+        /* Reviews / Ratings Section at the TOP */
+        .rate-us-top {
+            background-color: var(--primary-color);
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 3px solid var(--accent-color);
+        }
+
+        .rate-us-top h3 {
+            color: var(--bg-light);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        .rate-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .rate-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 25px;
+            background-color: transparent;
+            border: 2px solid var(--accent-color);
+            color: var(--bg-light);
+            text-decoration: none;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .rate-btn i {
+            font-size: 1.2rem;
+            color: var(--accent-color);
+            transition: color 0.3s ease;
+        }
+
+        .rate-btn:hover {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+        }
+
+        .rate-btn:hover i {
+            color: var(--primary-color);
+        }
+
+        /* Text-Based Menu Section */
+        .menu-section {
+            padding: 70px 20px;
+            background-color: #fff;
+        }
+
+        .menu-section h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        
+        .menu-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        .menu-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .menu-category h3 {
+            font-size: 1.8rem;
+            color: var(--accent-color);
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Interactive Menu Items */
+        .menu-item-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            margin-bottom: 15px;
+            padding: 10px 15px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+        
+        .menu-item-link:hover {
+            background-color: #fafafa;
+            border-color: #eee;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            cursor: pointer;
+        }
+
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px dashed #ccc;
+            padding-bottom: 5px;
+            margin-bottom: 5px;
+        }
+        
+        .menu-item-link:hover .menu-header {
+            border-bottom-color: var(--accent-color);
+        }
+
+        .item-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .item-name i {
+            font-size: 0.8rem;
+            color: #999;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .menu-item-link:hover .item-name i {
+            opacity: 1;
+            color: var(--accent-color);
+        }
+
+        .item-price {
+            font-weight: 700;
+            color: #b87333;
+            font-size: 1.1rem;
+        }
+
+        .item-desc {
+            font-size: 0.9rem;
+            color: #666;
+            font-style: italic;
+        }
+
+        /* Booking Section */
+        .booking-section {
+            background-color: var(--bg-light);
+            padding: 60px 20px;
+            text-align: center;
+            border-top: 2px dashed #d4a373;
+        }
+
+        .booking-section h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .booking-section p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            color: #555;
+        }
+
+        .booking-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 30px;
+            transition: all 0.3s;
+            border: 2px solid var(--accent-color);
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--primary-color);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: var(--bg-light);
+            text-align: center;
+            padding: 50px 20px 30px 20px;
+        }
+
+        .footer-info {
+            max-width: 600px;
+            margin: 0 auto 20px auto;
+        }
+
+        .footer-info h3 {
+            color: var(--accent-color);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .footer-info p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .footer-info a {
+            color: var(--bg-light);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-info a:hover {
+            color: var(--accent-color);
+        }
+        
+        .location-link {
+            display: inline-flex;
+            align-items: flex-start;
+            gap: 8px;
+            padding: 10px 15px;
+            border: 1px solid rgba(254, 250, 224, 0.2);
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .location-link:hover {
+            background-color: rgba(254, 250, 224, 0.1);
+            border-color: var(--accent-color);
+        }
+
+        @media (max-width: 850px) {
+            .menu-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            header {
+                flex-direction: column;
+                padding: 15px;
+            }
+            nav ul {
+                margin-top: 15px;
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .logo img {
+                height: 100px; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="https://raw.githubusercontent.com/8810597078/The_Numberdaar-s/main/numberdaar%20logo.jpg" alt="The Numberdaar's Logo">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#reservations">Book a Table</a></li>
+                <!-- Added Map Link to Nav -->
+                <li><a href="https://www.google.com/maps?sca_esv=e5274f93968e5985&sxsrf=AKL5yDjVJzxxS_DU_M7wZysQCmwA-rmvpg:1793868420151&si=AE1YtOqiKPb2pdLXAi8quZ9vbH4aVq_aX8-3H9iFBLpRNK95c5i6AFKNHWiIY-Pk9rnpnQEo1yliDnrVLjqO0B8p4jE46qSum1LGDgSRfGf2qGG0ug_P5YfAgB84oh-eM_YDGKtiDtWB&uds=AE2AFgb0qa1Mu3q2HdNHDn7hCdBCJAi1J33B1zCLaktNrfrIV7LAGSdqpfshJ-_xFKQkrlyRs8vYj9MAi83_2clLnyiddlW4ZCO96s1WTNiSVHfezoQQ8Sw&biw=1600&bih=773&dpr=1&um=1&ie=UTF-8&fb=1&gl=in&sa=X&geocode=KW83o9gZd3Q5MWKgbByiTtOw&daddr=16/2,+Sector+5,+Avas+Vikas+Colony,+Sikandra,+Agra,+Uttar+Pradesh+282007" target="_blank"><i class="fas fa-map-marked-alt"></i> Location</a></li>
+                <li><a href="tel:07017004095" class="phone-link"><i class="fas fa-phone-alt"></i> 070170 04095</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <h1>The Numberdaar's</h1>
+        <p>Your story and vibe belong right here. A perfect blend of great taste, cozy ambiance, and unforgettable moments in Sikandra, Agra.</p>
+    </section>
+
+    <!-- Reviews Section at the Top -->
+    <section class="rate-us-top">
+        <h3>Connect, Rate & Review Us</h3>
+        <div class="rate-links">
+            <a href="https://www.instagram.com/thenumberdaars/?hl=en" target="_blank" class="rate-btn">
+                <i class="fab fa-instagram"></i> Instagram
+            </a>
+            <a href="https://www.zomato.com/agra/the-numberdaars-2-sikandra" target="_blank" class="rate-btn">
+                <i class="fas fa-utensils"></i> Zomato
+            </a>
+            <a href="https://www.swiggy.com/restaurants/agra/sikandra/the-numberdaars-805109/dineout" target="_blank" class="rate-btn">
+                <i class="fas fa-motorcycle"></i> Swiggy
+            </a>
+            <a href="https://www.district.in/dining/agra/the-numberdaars-2-sikandra?srsltid=AYCX9vJiBHywcRRIjQJy1_6mQGiI1BFP6WDlA0Ng0j3rrhf8hOKB-q8c" target="_blank" class="rate-btn">
+                <i class="fas fa-map-location-dot"></i> District
+            </a>
+        </div>
+    </section>
+
+    <!-- Interactive Digital Menu -->
+    <section id="menu" class="menu-section">
+        <h2>Our Curated Menu</h2>
+        <p class="menu-subtitle">Click on any dish to view its image!</p>
+        <div class="menu-container">
+            
+            <!-- Column 1 -->
+            <div>
+                <div class="menu-category">
+                    <h3>Appetizers & Starters</h3>
+                    
+                    <a href="https://raw.githubusercontent.com/8810597078/The_Numberdaar-s/main/numb-%20garlic%20nan.png" target="_blank" class="menu-item-link">
+                        <div class="menu-header">
+                            <span class="item-name">Crispy Honey Chilli Potato <i class="fas fa-image"></i></span>
+                            <span class="item-price">₹ 350</span>
+                        </div>
+                        <div class="item-desc">Classic crispy potato fries tossed in sweet & spicy honey chilli sauce.</div>
+                    </a>
+
+                    <a href="https://raw.githubusercontent.com/8810597078/The_Numberdaar-s/main/numb-%20garlic%20nan.png" target="_blank" class="menu-item-link">
+                        <div class="menu-header">
+                            <span class="item-name">Dahi Ke Sholy <i class="fas fa-image"></i></span>
+                            <span class="item-price">₹ 500</span>
+                        </div>
+                        <div class="item-desc">Crispy bread rolls stuffed with spiced hung curd.</div>
+                    </a>
+
+                    <a href="https://raw.githubusercontent.com/8810597078/The_Numberdaar-s/main/numb-%20garlic%20nan.png" target="_blank" class="menu-item-link">
+                        <div class="menu-header">
+                            <span class="item-name">Classic Steamed Dumplings (8 Pcs) <i class="fas fa-image"></i></span>
+                            <span class="item-price">₹ 280</span>
+                        </div>
+                        <div class="item-desc">Hot and fresh steamed vegetable momos served with fiery dip.</div>
+                    </a>
+
+                    <a href="https://raw.githubusercontent.com/8810597078/The_Numberdaar-s/main/numb-%20garlic%20nan.png" target="_blank" class="menu-item-link">
+                        <div class="menu-header">
+                            <span class="item-name">Piri Piri Fries <i class="fas fa-image"></i></span>
+                            <span class="item-price">₹ 210</span>
+                        </div>
+                        <div class="item-desc">Golden potato fries tossed in spicy piri piri seasoning.</div>
+                    </a>
+                </div>
+
+                <div class="menu-category">
+                    <h3>Main Course (Veg)</h3>
+                    
+                    <a href="https://raw.githubusercontent.com/8810597078/The_Numberdaar-s/main/numb-%20garlic%20nan.png" target="_blank" class="menu-item-link">
+                        <div class="menu-header">
+                            <span class="item-name">Paneer Butter Masala <i class="fas fa-image"></i></span>
+                            <span class="item-price">₹ 369</span>
+                        </div>
+                        <div class="item-desc">Creamy paneer cubes cooked in a rich and luscious tomato-based gravy.</div>
+                    </a>
+
+                    <a href="https://raw.githubusercontent.com/8810597078/The_Numberdaar-s/main/numb-%20garlic%20nan.png" target="_blank" class="menu-item-link">
+                        <div class="menu-header">
+                            <span class="item-name">Palak Paneer <i class="fas fa-image"></i></span>
+                            <span class="item-price">₹ 479</span>
+                        </div>
+                        <div class="item-desc">Tender paneer cubes cooked in a flavorful and healthy spinach gravy.</div>
+                    </a>
+
+                    <a href="https://raw.githubusercontent.com/8810597078/The_Numberdaar-s/main/numb-%20garlic%20nan.png" target="_blank" class="menu-item-link">
+                        <div class="menu-header">
+                            <span class="item-name">Sahi Paneer <i class="fas fa-image"></i></span>
+                            <span class="item-price">₹ 549</span>
+                        </div>
+                        <div class="item-desc">Creamy paneer cubes cooked in a royal and aromatic cashew-based gravy.</div>
+                    </a>
+
+                    <a href="https://raw.githubusercontent.com/8810597078/The_Numberdaar-s/main/numb-%20garlic%20nan.png" target="_blank" class="menu-item-link">
+                        <div class="menu-header">
+                            <span class="item-name">Dal Makhani <i class="fas fa-image"></i></span>
+                            <span class="item-price">₹ 298</span>
+                        </div>
+                        <div class="item-desc">Creamy black lentils slow-cooked overnight in a rich tomato-based gravy.</div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Column 2 -->
+            <div>
+                <div class="menu-category">
+                    <h3>Main Course (Non-Veg)</h3>
+                    
+                    <a href="https://raw.githubusercontent.com/8810597078/The_Numberdaar-s/main/numb-%20garlic%20nan.png" target="_blank" class="menu-item-link">
+                        <div class="menu-header">
+                            <span class="item-name">Chicken Tikka Masala <i class="fas fa-image"></i></span>
+                            <span class="item-price">₹ 570</span>
+                        </div>
+                        <div class="item-desc">Roasted chicken chunks cooked in a spicy and creamy tomato gravy.</div>
+                    </a>
+
+                    <a href="https://raw.githubusercontent.com/8810597078/The_Numberdaar-s/main/numb-%20garlic%20nan.png" target="_blank" class="menu-item-link">
+                        <div class="menu-header">
+                            <span class="item-name">Chicken Lolipop (6 Pcs) <i class="fas fa-image"></i></span>
+                            <span class="item-price">₹ 450</span>
+                        </div>
+                        <div class="item-desc">Crispy fried chicken wings tossed in spicy schezwan sauce.</div>
+                    </a>
+
+                    <a href="https://raw.githubusercontent.com/8810597078/The_Numberdaar-s/main/numb-%20garlic%20nan.png" target="_blank" class="menu-item-link">
+                        <div class="menu-header">
+                            <span class="item-name">Butter Chicken Momos (8 Pcs) <i class="fas fa-image"></i></span>
+                            <span class="item-price">₹ 410</span>
+                        </div>
+                        <div class="item-desc">Dumplings stuffed with chicken and bathed in rich butter chicken gravy.</div>
+                    </a>
+                </div>
+
+                <div class="menu-category">
+                    <h3>Rice & Noodles</h3>
+                    
+                    <a href="https://raw.githubusercontent.com/8810597078/The_Numberdaar-s/main/numb-%20garlic%20nan.png" target="_blank" class="menu-item-link">
+                        <div class="menu-header">
+                            <span class="item-name">Mutton Biryani (with Raita) <i class="fas fa-image"></i></span>
+                            <span class="item-price">₹ 530</span>
+                        </div>
+                        <div class="item-desc">Aromatic basmati rice cooked with tender mutton and authentic spices.</div>
+                    </a>
+
+                    <a href="https://raw.githubusercontent.com/8810597078/The_Numberdaar-s/main/numb-%20garlic%20nan.png" target="_blank" class="menu-item-link">
+                        <div class="menu-header">
+                            <span class="item-name">Chicken Biryani (with Raita) <i class="fas fa-image"></i></span>
+                            <span class="item-price">₹ 440</span>
+                        </div>
+                        <div class="item-desc">Classic fragrant basmati rice layered with spiced chicken.</div>
+                    </a>
+
+                    <a href="https://raw.githubusercontent.com/8810597078/The_Numberdaar-s/main/numb-%20garlic%20nan.png" target="_blank" class="menu-item-link">
+                        <div class="menu-header">
+                            <span class="item-name">Veg Biryani Bowl <i class="fas fa-image"></i></span>
+                            <span class="item-price">₹ 290</span>
+                        </div>
+                        <div class="item-desc">A hearty bowl of flavorful vegetable biryani for a complete meal.</div>
+                    </a>
+
+                    <a href="https://raw.githubusercontent.com/8810597078/The_Numberdaar-s/main/numb-%20garlic%20nan.png" target="_blank" class="menu-item-link">
+                        <div class="menu-header">
+                            <span class="item-name">Singapuri Chicken Noodle <i class="fas fa-image"></i></span>
+                            <span class="item-price">₹ 370</span>
+                        </div>
+                        <div class="item-desc">Wok-tossed noodles cooked with chicken and spicy Singaporean flavors.</div>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Booking Section at the Lower Part -->
+    <section id="reservations" class="booking-section">
+        <h2>Reserve Your Table</h2>
+        <p>Plan your visit in advance and enjoy a seamless dining experience.</p>
+        
+        <div class="booking-buttons">
+            <!-- Google Reserve -->
+            <a href="https://www.google.com/maps/reserve/v/dine/c/Za3jlFF6fcc?source=pa&opi=89978449&hl=en-IN&gei=VkPsapqIH_2dhvcPhrzm0Q4&rr=3&sourceurl=https://www.google.com/search?..." target="_blank" class="btn">
+                <i class="fab fa-google"></i> Google
+            </a>
+            
+            <!-- EazyDiner -->
+            <a href="https://www.eazydiner.com/agra/the-numberdaars-sikandra-agra-706266" target="_blank" class="btn btn-outline">
+                <i class="fas fa-calendar-check"></i> EazyDiner
+            </a>
+
+            <!-- Swiggy Dineout -->
+            <a href="https://www.swiggy.com/restaurants/agra/sikandra/the-numberdaars-805109/dineout" target="_blank" class="btn btn-outline">
+                <i class="fas fa-motorcycle"></i> Swiggy Dineout
+            </a>
+
+            <!-- Zomato Book -->
+            <a href="https://www.zomato.com/agra/the-numberdaars-2-sikandra/book" target="_blank" class="btn btn-outline">
+                <i class="fas fa-utensils"></i> Zomato Book
+            </a>
+
+            <!-- District -->
+            <a href="https://www.district.in/dining/agra/the-numberdaars-2-sikandra" target="_blank" class="btn btn-outline">
+                <i class="fas fa-map-location-dot"></i> District
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-info">
+            <h3>The Numberdaar's</h3>
+            
+            <!-- Google Maps Address Link -->
+            <p>
+                <a href="https://www.google.com/maps?sca_esv=e5274f93968e5985&sxsrf=AKL5yDjVJzxxS_DU_M7wZysQCmwA-rmvpg:1793868420151&si=AE1YtOqiKPb2pdLXAi8quZ9vbH4aVq_aX8-3H9iFBLpRNK95c5i6AFKNHWiIY-Pk9rnpnQEo1yliDnrVLjqO0B8p4jE46qSum1LGDgSRfGf2qGG0ug_P5YfAgB84oh-eM_YDGKtiDtWB&uds=AE2AFgb0qa1Mu3q2HdNHDn7hCdBCJAi1J33B1zCLaktNrfrIV7LAGSdqpfshJ-_xFKQkrlyRs8vYj9MAi83_2clLnyiddlW4ZCO96s1WTNiSVHfezoQQ8Sw&biw=1600&bih=773&dpr=1&um=1&ie=UTF-8&fb=1&gl=in&sa=X&geocode=KW83o9gZd3Q5MWKgbByiTtOw&daddr=16/2,+Sector+5,+Avas+Vikas+Colony,+Sikandra,+Agra,+Uttar+Pradesh+282007" target="_blank" class="location-link">
+                    <i class="fas fa-map-marker-alt" style="color: var(--accent-color); font-size: 1.2rem; margin-top: 4px;"></i> 
+                    <span><strong>Address:</strong> 16/2, Sector 5, Avas Vikas Colony, Sikandra, Agra, Uttar Pradesh 282007<br><span style="font-size: 0.9rem; color: var(--accent-color);">Click to view on Google Maps</span></span>
+                </a>
+            </p>
+            
+            <p><i class="fas fa-phone-alt" style="color: var(--accent-color); margin-right: 8px;"></i> <strong>Phone:</strong> <a href="tel:07017004095">070170 04095</a></p>
+        </div>
+        <p style="margin-top: 30px; font-size: 0.9rem; color: #a0a0a0;">&copy; 2026 The Numberdaar's. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
